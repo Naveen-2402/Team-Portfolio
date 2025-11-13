@@ -1,0 +1,632 @@
+%!TEX program = pdflatex
+\documentclass[
+    usenames,dvipsnames,smaller,
+    serif,mathserif,professionalfont,10pt
+]{beamer}
+
+% -------- Packages ---------
+\usecolortheme[named=Blue]{structure}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{tikz}
+% --- CRITICAL FIX: Load these TikZ libraries ---
+\usetikzlibrary{shapes.geometric, shadows, calc, positioning} 
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{setspace}
+\usepackage[most]{tcolorbox}
+
+% -------- Color Definitions ---------
+\definecolor{LightBlue}{RGB}{240,248,255}
+\setbeamercolor{frametitle}{fg=black,bg=LightBlue}
+
+
+
+% Put this in your preamble
+\newcommand{\zerobasedframenumber}{%
+	\number\numexpr\insertframenumber-1\relax
+}
+
+
+
+% -------- Beamer Settings ---------
+\useoutertheme{infolines}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercovered{invisible}
+
+\linespread{1.4}
+\setbeamersize{text margin left=30pt}
+\setbeamersize{text margin right=30pt}
+\setbeamertemplate{itemize items}[ball]
+\setlength{\leftmargini}{1.2em}
+\setbeamertemplate{frametitle}{
+    \vspace{0em}
+    \raggedright
+    \Large
+    {\textcolor{Blue}{\textbf{\insertframetitle}}}
+    \par\vspace{0em}
+}
+
+% -------- Custom Footer ---------
+\setbeamertemplate{footline}{
+    \leavevmode
+    \vskip5pt
+    \hbox{ 
+        % Left side - text
+        \begin{beamercolorbox}[wd=.85\paperwidth,ht=2.5ex,dp=1ex,left]{title in head/foot}
+            \hspace*{25pt}
+            \usebeamerfont{title in head/foot}{Our Team Portfolio}
+        \end{beamercolorbox}
+        % Right side - page numbers
+        \begin{beamercolorbox}[wd=.12\paperwidth,ht=2.9ex,dp=1ex,right]{page number in head/foot}
+            \usebeamerfont{page number in head/foot}\zerobasedframenumber/8
+            
+            \hspace*{15pt}
+        \end{beamercolorbox}
+    }
+    \vskip5pt 
+}
+
+% -------- Custom Commands ---------
+% Circular photo command
+\newcommand{\circlepic}[2][2.0cm]{%
+    \begin{tikzpicture}
+        \clip (0,0) circle (#1/2);
+        \node at (0,0) {\includegraphics[width=#1,height=#1]{#2}};
+    \end{tikzpicture}%
+}
+
+% Team member card
+\newcommand{\teammember}[5]{%
+    \begin{minipage}[t]{0.48\linewidth}
+        \centering
+        \linespread{0.9}\selectfont 
+        \setlength{\parskip}{0pt}
+        \circlepic[2.0cm]{#1}\\[0.2em]
+        {\color{blue}\textbf{#2}}\ {\scriptsize #3}\\[0.1em] 
+        {\footnotesize #4}\\[0.1em] 
+        {\scriptsize #5} 
+    \end{minipage}%
+}
+
+% Contact card command
+\newcommand{\contactcard}[4]{%
+    \begin{tikzpicture}
+        \node[
+            draw=black!12, fill=black!3,
+            rounded corners=6pt,
+            inner xsep=10pt, inner ysep=8pt,
+            text width=0.80\linewidth, align=left
+        ] {
+            {\large\bfseries #1}\hfill {\footnotesize #2}\\[-0.2em]
+            \rule{\linewidth}{0.4pt}\\[0.4em]
+            \faPhone\ \ #3 \quad\quad
+            \faEnvelope\ \ \href{mailto:#4}{#4}
+        };
+    \end{tikzpicture}%
+}
+
+% -------- Title Information ---------
+\title{\textcolor{Blue}{\Large\textbf{The Strategic AI Partner}}}
+\subtitle{\vspace{0.5em}\textcolor{black}{\normalsize Solving Today’s Challenges While Building Tomorrow’s AGI}}
+\author{} % Left blank intentionally to use custom placement
+\institute{}
+\date{}
+
+\begin{document}
+
+% ============================================
+% TITLE PAGE
+% ============================================
+{
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+	\vspace{1.8cm}
+    \titlepage
+     
+    % --- CUSTOM RIGHT BOTTOM CONTACT BLOCK ---
+   % \begin{tikzpicture}[remember picture, overlay]
+   %     \node[anchor=south east, xshift=-30pt, yshift=30pt, align=left] at (current page.south east) {
+     %       \textbf{\textcolor{Blue}{Naveen V}}\\[-0.2em]
+     %       \scriptsize \textit{Operations Manager}\\[-0.2em]
+     %       \scriptsize \faMobile\ +91 63790 21566
+     %   };
+    %\end{tikzpicture}
+\end{frame}
+}
+
+\setcounter{framenumber}{0}
+
+% ============================================
+% AGENDA
+% ============================================
+\begin{frame}{Our Agenda}
+    \begin{enumerate}\setlength{\itemsep}{1.2em}
+        \item \hyperlink{who}{\textbf{Who:} \textit{Who We Are}}
+        \item \hyperlink{problem}{\textbf{The Problem:} \textit{The Core Technical Dilemmas}}
+        \item \hyperlink{textro}{\textbf{The Solution:}} \textit{\hyperlink{textro}{Product Lines} (\hyperlink{textro}{TextroAI}, \hyperlink{gvoice}{G-Voice}, \hyperlink{eyra}{EyraAI})}
+        \item \hyperlink{capabilities}{\textbf{The How:} \textit{Capabilities}}
+        \item \hyperlink{projection}{\textbf{The Projection:} \textit{Our Roadmap \& Vision}}
+        \item \hyperlink{partnership}{\textbf{The Partnership:} \textit{What you can expect}}
+    \end{enumerate}
+\end{frame}
+
+
+
+% ============================================
+% WHO WE ARE
+% ============================================
+\begin{frame}[label=who]{Who We Are}
+    \centering
+    \vspace{0.5em}
+    \begin{tabular}{cc}
+        % --- ROW 1 ---
+        \teammember
+        {Assets/ragu.png}
+        {\href{https://ragu8.in/}{Ragupathi M}}
+        {B.E., M.E.}
+        {Research Analyst}
+        {upskilling Ph.D. (RCC, Anna Univ.) }
+        &
+        \teammember
+        {Assets/drk.png}
+        {Naveen V}
+        {B.Sc., MCA}
+        {Operations Manager}
+        {upskilling MBA (LIBA) }
+        \\[2.5em] 
+         
+        % --- ROW 2 ---
+        \teammember
+        {Assets/raj.png}
+        {Rajadurai P}
+        {B.E.}
+        {AI Engineer}
+        {upskilling M.S. in Data Science \\(UT Austin)}
+        &
+        \teammember
+        {Assets/ash.png}
+        {Ashik Jenly VL}
+        {B.E.}
+        {Data Scientist}
+        {upskilling M.S. in AI \\ (Univ. of Colorado Boulder)}
+        \\[2.5em] 
+
+        % --- INTERN NOTE ---
+        \multicolumn{2}{c}{
+            \footnotesize \color{gray} 
+            \textit{\faUsers\ Supported by a dedicated team of Interns}
+        }
+    \end{tabular}
+\end{frame}
+
+% ============================================
+% TECHNICAL CHALLENGES
+% ============================================
+\begin{frame}[label=problem]{The Core Technical Dilemmas}
+    \centering
+    \includegraphics[width=11cm]{Assets/D.png}
+\end{frame}
+
+% ============================================
+% PRODUCT 1: TextroAI
+% ============================================
+\begin{frame}[label=textro]{\normalsize\textbf{TextroAI: The Remedy for Your Document Dilemmas}}
+    \linespread{1.1}\selectfont 
+    \vspace{-0.4em}
+    \centering
+    {\small\textit{From High Costs and Manual Errors to Automated Intelligence}}
+    \vspace{0.6em} 
+
+    \begin{columns}[T,onlytextwidth]
+        % Left column
+        \begin{column}{0.58\textwidth}
+            \footnotesize 
+            \textbf{Use Cases}
+            \begin{itemize}\setlength{\itemsep}{0.3em} 
+                \item \textbf{For Finance:} \textit{Automate Accounts Payable, from Invoice to Payment.}
+                \item \textbf{For Legal:} \textit{Analyze Contracts in Minutes, Not Weeks.}
+                \item \textbf{For Operations:} \textit{Onboard Customers Instantly \& Securely.}
+                \item \textbf{For IT \& Data:} \textit{Turn Your Data Silos into a Knowledge Hub.}
+                \item \textbf{For IT \& Infrastructure:} \textit{A `Smart Node' to enhance, not replace, your existing environment.}
+            \end{itemize}
+        \end{column}
+         
+        % Right column
+        \begin{column}{0.40\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,keepaspectratio]{Assets/textro_flow.png}
+            \vspace{0.5em}
+            \fbox{%
+                \parbox{0.95\linewidth}{\scriptsize
+                    \textbf{\textcolor{Blue}{Demo \& Resources}}\\[0.2em]
+                    \textbf{Website:} \href{https://textroai.com/}{\textcolor{blue}{Textroai.com}}\\[0.1em]
+                    \textbf{Docs:} \href{https://drive.google.com/drive/folders/1yLv8oTk9bWc2NmrVN1haiXbDVRIn-EfQ?usp=sharing}{\textcolor{blue}{View Drive Folder}}
+                }%
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% PRODUCT 2: G-Voice
+% ============================================
+\begin{frame}[label=gvoice]{\normalsize\textbf{G-Voice: Unlocking Voice Intelligence}}
+    \linespread{1.1}\selectfont 
+    \vspace{-0.4em}
+    \centering
+    {\small\textit{Every Word Counts. Every Interaction Matters. Go Beyond Transcription.}}
+    \vspace{0.6em}
+
+    \begin{columns}[T,onlytextwidth]
+        % Left column
+        \begin{column}{0.45\textwidth}
+            \footnotesize 
+            \textbf{Use Cases}
+            \begin{itemize}\setlength{\itemsep}{0.3em}
+                \item \textbf{For Customer Support:} \textit{Resolve Inbound Problems on "Hello," Not on Hold.}
+                \item \textbf{For Sales \& Outreach:} \textit{Turn Every Outbound Call into a Booked Meeting.}
+                \item \textbf{For Compliance \& QA:} \textit{Automate 100\% Call Tracking for Flawless Record Integrity.}
+                \item \textbf{For IT \& Infrastructure:} \textit{A Single Voice `Node' to Unify Your Entire Call Environment.}
+            \end{itemize}
+        \end{column}
+         
+        % Right column
+        \begin{column}{0.53\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,keepaspectratio]{Assets/gvoice_flow.png}
+            \vskip 0.9em
+            \fbox{%
+                \parbox{0.95\linewidth}{\scriptsize
+                    \textbf{\textcolor{Blue}{Demo \& Resources}}\\[0.2em]
+                    \textbf{Website:} \href{https://gvoice.gtsg.in/}{\textcolor{blue}{Gvoice.com}}\\[0.2em]
+                    \textbf{Demo Voices:} \href{https://drive.google.com/drive/folders/1xXfENRmxavUlX7W2kZbmOWWaGOkzH0bA?usp=sharing}{\textcolor{blue}{Listen to Samples}}
+                }%
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% PRODUCT 3: EyraAI
+% ============================================
+\begin{frame}[label=eyra]{\large\textbf{EyraAI: See What Matters, Instantly}}
+    \linespread{1.1}\selectfont 
+    \vspace{-0.4em}
+    \centering
+    {\small\textit{What the Human Eye Misses, Our AI Detects.}}
+    \vspace{0.6em}
+
+    \begin{columns}[T,onlytextwidth]
+        % Left column
+        \begin{column}{0.45\textwidth}
+            \footnotesize 
+            \textbf{Use Cases}
+            \begin{itemize}\setlength{\itemsep}{0.3em}
+                \item \textbf{For Product Quality:} \textit{Proactively Identify Micro-Defects, Guaranteeing Flawless Products.}
+                \item \textbf{For Operational Efficiency:} \textit{Streamline Manual Inspections, Freeing Staff for High-Value Tasks.}
+                \item \textbf{For Supply Chain:} \textit{Ensure Every Shipment is Verified and Damage-Free, Before It Leaves.}
+                \item \textbf{For Strategic IT:} \textit{Deploy Vision AI as a Plug-and-Play Node, Not a Rip-and-Replace Project.}
+            \end{itemize}
+        \end{column}
+         
+        % Right column
+        \begin{column}{0.53\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,keepaspectratio]{Assets/eyra_flow.png}
+            \vspace{0.5em}
+            \fbox{%
+                \parbox{0.95\linewidth}{\scriptsize
+                    \textbf{\textcolor{Blue}{Demo \& Resources}}\\[0.2em]
+                    \textbf{Website:} \href{https://eyra-ai.netlify.app/}{\textcolor{blue}{Eyraai.com}}\\[0.2em]
+                    \textbf{Documentation:} \href{https://drive.google.com/drive/folders/1hh4pwqdj7MbquejDyBzn4RHU-I8YUVk2?usp=sharing}{\textcolor{blue}{View Drive Folder}}
+                }%
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ============================================
+% CAPABILITIES (Fixed: Single Line Points)
+% ============================================
+\begin{frame}[label=capabilities]{What We Do Well (Capabilities)}
+	\centering
+	\vspace{-0.5em}
+	
+	\begin{tikzpicture}[
+		scale=0.65, transform shape, 
+		quadrant/.style={
+			draw=blue!70,
+			very thick,
+			rounded corners=12pt,
+			minimum width=6.4cm,   % Increased width to fit longer text
+			minimum height=3.8cm,
+			align=center,
+			font=\large\bfseries
+		},
+		bullet/.style={
+			font=\scriptsize,      % Smaller font to prevent wrapping
+			align=left
+		}
+		]
+		
+		\definecolor{lightred}{RGB}{255,200,200}
+		\definecolor{lightblue}{RGB}{200,220,255}
+		
+		% --- DRAW AXES (Widened Horizontal Axis) ---
+		\draw[<->, line width=1.5pt] (-7.5,0) -- (7.5,0);  % Extended from 6 to 7.5
+		\draw[<->, line width=1.5pt] (0,-4.5) -- (0,4.5);
+		
+		% Axis labels (Moved outward)
+		\node[red!80, font=\large\bfseries, rotate=90] at (-8.1,0) {Catalyst Effect};
+		\node[red!80, font=\large\bfseries] at (0,5) {Innovation};
+		\node[red!80, font=\large\bfseries, rotate=-90] at (8.1,0) {Productization}; 
+		\node[red!80, font=\large\bfseries] at (0,-5.2) {Value Realization};
+		
+		% Quadrant 1 (Top Left) - Research
+		% Moved x from -3.2 to -3.8 to center the wider box
+		\node[quadrant, fill=white] (q1) at (-3.8, 2.5) {}; 
+		\node[blue!80, font=\Large\bfseries] at (-3.8, 3.5) {Research (1)};
+		\node[red!60, font=\small, text width=6.0cm, align=center] at (-3.8, 3.0) {(strategic)};
+		
+		% Increased text width to 6.0cm to keep in 1 line
+		\node[bullet, text width=6.0cm] at (-3.8, 2.0) {
+			\textcolor{gray}{\Large$\ast$} \textbf{Problem discovery with stakeholders}
+		};
+		\node[bullet, text width=6.0cm] at (-3.8, 1.2) {
+			\textcolor{gray}{\Large$\ast$} \textbf{Evidence-backed pilot validation}
+		};
+		
+		% Quadrant 2 (Top Right) - Engineering
+		\node[quadrant, fill=white] (q2) at (3.8, 2.5) {};
+		\node[blue!80, font=\Large\bfseries] at (3.8, 3.5) {Engineering (2)};
+		\node[red!60, font=\small, text width=6.0cm, align=center] at (3.8, 3.0) {(enterprise-grade)};
+		\node[bullet, text width=6.0cm] at (3.8, 2.0) {
+			\textcolor{gray}{\Large$\ast$} \textbf{Enterprise-grade AI service construction}
+		};
+		\node[bullet, text width=6.0cm] at (3.8, 1.2) {
+			\textcolor{gray}{\Large$\ast$} \textbf{Reusable multi-modal foundations}
+		};
+		
+		% Quadrant 3 (Bottom Right) - Application
+		\node[quadrant, fill=white] (q3) at (3.8, -2.5) {};
+		\node[blue!80, font=\Large\bfseries] at (3.8, -1.5) {Application (3)};
+		\node[red!60, font=\small, text width=6.0cm, align=center] at (3.8, -2.0) {(business-aligned)};
+		\node[bullet, text width=6.0cm] at (3.8, -3.0) {
+			\textcolor{gray}{\Large$\ast$} \textbf{Process-aligned solution rollouts}
+		};
+		\node[bullet, text width=6.0cm] at (3.8, -3.8) {
+			\textcolor{gray}{\Large$\ast$} \textbf{User-centric experience enablement}
+		};
+		
+		% Quadrant 4 (Bottom Left) - Impact
+		\node[quadrant, fill=white] (q4) at (-3.8, -2.5) {};
+		\node[blue!80, font=\Large\bfseries] at (-3.8, -1.5) {Impact (4)};
+		\node[red!60, font=\small, text width=6.0cm, align=center] at (-3.8, -2.0) {(outcome-driven)};
+		\node[bullet, text width=6.0cm] at (-3.8, -3.0) {
+			\textcolor{gray}{\Large$\ast$} \textbf{Outcome tracking \& ROI reporting}
+		};
+		\node[bullet, text width=6.0cm] at (-3.8, -3.8) {
+			\textcolor{gray}{\Large$\ast$} \textbf{Operationalization \& knowledge transfer}
+		};
+		
+	\end{tikzpicture}
+\end{frame}
+
+
+% ============================================
+% CURRENT FOOTPRINT (Label: projection)
+% ============================================
+% \begin{frame}[label=projection]{Current Footprint \& Future Projection}
+%     \centering
+%     \includegraphics[width=10cm]{Assets/plan.png}
+% \end{frame}
+
+% ============================================
+% CURRENT FOOTPRINT (FIXED & SCALED)
+% ============================================
+\begin{frame}[label=projection]{Current Footprint \& Future Projection}
+    \centering
+    
+    % Define colors
+    \definecolor{customCyan}{RGB}{0, 174, 239}
+    \definecolor{customRed}{RGB}{255, 0, 0}
+    \definecolor{boxBorder}{RGB}{150, 150, 255}
+
+    \begin{tikzpicture}[
+        scale=0.70,             % Scaled down to 0.70 to fit perfectly
+        transform shape,
+        font=\sffamily,
+        % Style for the text boxes
+        textbox/.style={
+            rectangle,
+            draw=boxBorder,
+            line width=1.5pt,
+            fill=white,
+            rounded corners=8pt,
+            text width=4.4cm,   
+            align=center,
+            inner sep=5pt,
+            font=\scriptsize\bfseries,
+            drop shadow={opacity=0.15, shadow xshift=2pt, shadow yshift=-2pt}
+        },
+        % Style for the diamonds
+        diamondmarker/.style={
+            diamond,
+            draw=customCyan,
+            very thick,
+            fill=white,
+            inner sep=2.5pt
+        },
+        % Style for the circles
+        circlemarker/.style={
+            circle,
+            draw=customCyan,
+            very thick,
+            fill=white,
+            inner sep=1.8pt
+        }
+    ]
+
+    % --- 1. Draw the Main Timeline Arrow ---
+    \filldraw[draw=black, line width=1.2pt, fill=white] 
+        (0, 0.65) --             % Top left
+        (12.5, 0.65) --          % Top right
+        (13.3, 0) --             % Arrow Tip
+        (12.5, -0.65) --         % Bottom right
+        (0, -0.65) --            % Bottom left
+        (0.5, 0) --              % Tail indentation
+        cycle;
+
+    % --- 2. Place the Years (Perfectly Centered) ---
+    \foreach \year/\x in {2025/1.5, 2026/4.0, 2029/6.5, 2033/9.0, 2035/11.5} {
+        \node[customCyan, font=\bfseries, anchor=center] at (\x, 0) {\year};
+    }
+
+    % --- 3. Draw Vertical Connectors & Nodes ---
+    % --- 2025: DOWN ---
+    \draw[customCyan, very thick] (1.5, -0.65) -- (1.5, -1.8); 
+    \node[circlemarker] at (1.5, -0.65) {};                    
+    \node[diamondmarker] at (1.5, -1.8) {};                    
+    \node[textbox, anchor=north] at (1.5, -2.0) {              
+        Formed the \textcolor{customRed}{team};\\ built products and\\ delivered to multiple clients.
+    };
+
+    % --- 2026: UP ---
+    \draw[customCyan, very thick] (4.0, 0.65) -- (4.0, 1.8);
+    \node[circlemarker] at (4.0, 0.65) {};
+    \node[diamondmarker] at (4.0, 1.8) {};
+    \node[textbox, anchor=south] at (4.0, 2.0) {
+        Collaborate with \\ \textcolor{customRed}{partners}; scale delivery and deepen expertise.
+    };
+
+    % --- 2029: DOWN (Longer Drop) ---
+    \draw[customCyan, very thick] (6.5, -0.65) -- (6.5, -3.2);
+    \node[circlemarker] at (6.5, -0.65) {};
+    \node[diamondmarker] at (6.5, -3.2) {};
+    \node[textbox, anchor=north] at (6.5, -3.4) {
+        Establish a research \\ \textcolor{customRed}{organization} focused on AGI.
+    };
+
+    % --- 2033: UP ---
+    \draw[customCyan, very thick] (9.0, 0.65) -- (9.0, 1.8);
+    \node[circlemarker] at (9.0, 0.65) {};
+    \node[diamondmarker] at (9.0, 1.8) {};
+    \node[textbox, anchor=south] at (9.0, 2.0) {
+        Achieve a major \textcolor{customRed}{AGI} milestone and drive widespread deployment.
+    };
+
+    % --- 2035: DOWN ---
+    \draw[customCyan, very thick] (11.5, -0.65) -- (11.5, -1.8);
+    \node[circlemarker] at (11.5, -0.65) {};
+    \node[diamondmarker] at (11.5, -1.8) {};
+    \node[textbox, anchor=north] at (11.5, -2.0) {
+        Power partners with a unified AGI; \textcolor{customRed}{billions of actions} daily.
+    };
+
+    \end{tikzpicture}
+\end{frame}
+
+% ============================================
+% WHAT YOU CAN EXPECT
+% ============================================
+\begin{frame}[label=partnership]{What You Can Expect}
+    \centering
+    \vspace{0.1em}
+
+    % --- Row 1 ---
+    \begin{tikzpicture}
+        \node[
+            draw=Blue!25,        
+            fill=Blue!2,         
+            line width=0.8pt,    
+            rounded corners=4pt,
+            inner sep=8pt,       
+            text width=0.93\linewidth,
+            align=left
+        ] {
+            {\color{Blue}\faLightbulb}~~~\textbf{\textcolor{Blue}{\fontsize{8pt}{9pt}\selectfont Visionary Innovation}}\\[0em]
+            \hspace*{1.6em}{\fontsize{6pt}{7pt}\selectfont\textit{Guiding your future with expert insights and strategic AI roadmaps.}}
+        };
+    \end{tikzpicture}
+
+    \vspace{1.2em} 
+
+    % --- Row 2 ---
+    \begin{tikzpicture}
+        \node[
+            draw=Blue!25,
+            fill=Blue!2,
+            line width=0.8pt,
+            rounded corners=4pt,
+            inner sep=8pt,
+            text width=0.93\linewidth,
+            align=left
+        ] {
+            {\color{Blue}\faHandshake}~~~\textbf{\textcolor{Blue}{\fontsize{8pt}{9pt}\selectfont True Partnership}}\\[0em]
+            \hspace*{1.6em}{\fontsize{6pt}{7pt}\selectfont\textit{Transparent by design, `no lock-in' guaranteed, building trust for mutual success.}}
+        };
+    \end{tikzpicture}
+
+    \vspace{1.2em} 
+
+    % --- Row 3 ---
+    \begin{tikzpicture}
+        \node[
+            draw=Blue!25,
+            fill=Blue!2,
+            line width=0.8pt,
+            rounded corners=4pt,
+            inner sep=8pt,
+            text width=0.93\linewidth,
+            align=left
+        ] {
+            {\color{Blue}\faRocket}~~~\textbf{\textcolor{Blue}{\fontsize{8pt}{9pt}\selectfont Rapid Execution \& Proven Performance}}\\[0em]
+            \hspace*{1.6em}{\fontsize{6pt}{7pt}\selectfont\textit{Our `hands-on builders' deliver `outsized outcomes', measured by your KPIs.}}
+        };
+    \end{tikzpicture}
+\end{frame}
+
+% ============================================
+% THANK YOU
+% ============================================
+{
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+    \centering
+    \vfill
+    {\LARGE\bfseries Thank You!}\par
+    \vspace{0.8em}
+    {\small Let's build something extraordinary together.}
+    \vspace{1.2em}
+     
+    \begin{tikzpicture}
+        \node[
+            draw=black!12, fill=black!3,
+            rounded corners=6pt,
+            inner xsep=12pt, inner ysep=12pt,
+            text width=0.85\linewidth, align=left
+        ] {
+            {\large\bfseries Naveen V}\hfill {\footnotesize Operations Manager}\\[-0.2em]
+            \rule{\linewidth}{0.4pt}\\[0.5em]
+             
+            \begin{tabular}{@{}p{0.40\linewidth}@{}p{0.60\linewidth}@{}}
+                 \faPhone\ \ +91 63790 21566 & \faEnvelope\ \ \href{mailto:naveenvijaymath@gmail.com}{naveenvijaymath@gmail.com} \\[0.4em]
+
+            \end{tabular}
+        };
+    \end{tikzpicture}
+     
+    \vfill
+\end{frame}
+}
+
+\end{document}
