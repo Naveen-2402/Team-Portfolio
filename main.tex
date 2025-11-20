@@ -85,15 +85,24 @@
 }
 
 % Team member card
-\newcommand{\teammember}[5]{%
+% UPDATED: Accepts an optional [URL] as the first argument
+% Usage: \teammember[URL]{Image}{Name}{Degree}{Role}{Upskill}
+\newcommand{\teammember}[6][]{%
     \begin{minipage}[t]{0.48\linewidth}
         \centering
         \linespread{0.9}\selectfont 
         \setlength{\parskip}{0pt}
-        \circlepic[2.0cm]{#1}\\[0.2em]
-        {\color{blue}\textbf{#2}}\ {\scriptsize #3}\\[0.1em] 
-        {\footnotesize #4}\\[0.1em] 
-        {\scriptsize #5} 
+        % --- LOGIC: If URL (#1) is empty, normal pic. If URL exists, linked pic. ---
+        \if\relax\detokenize{#1}\relax
+            \circlepic[2.0cm]{#2}
+        \else
+            \href{#1}{\circlepic[2.0cm]{#2}}
+        \fi
+        % ---------------------------------------------------------------------------
+        \\[0.2em]
+        {\color{blue}\textbf{#3}}\ {\scriptsize #4}\\[0.1em] 
+        {\footnotesize #5}\\[0.1em] 
+        {\scriptsize #6} 
     \end{minipage}%
 }
 
@@ -152,7 +161,7 @@
     \begin{enumerate}\setlength{\itemsep}{1.2em}
         \item \hyperlink{who}{\textbf{Who:} \textit{Who We Are}}
         \item \hyperlink{problem}{\textbf{The Problem:} \textit{The Core Technical Dilemmas}}
-        \item \hyperlink{textro}{\textbf{The Solution:}} \textit{\hyperlink{textro}{Product Lines} (\hyperlink{textro}{TextroAI}, \hyperlink{gvoice}{G-Voice}, \hyperlink{eyra}{EyraAI})}
+        \item \hyperlink{textro}{\textbf{The Solution:}} \textit{\hyperlink{textro}{Product Lines} (\hyperlink{textro}{TextroAI}, \hyperlink{melovox}{MelovoxAI}, \hyperlink{eyra}{EyraAI})}
         \item \hyperlink{capabilities}{\textbf{The How:} \textit{Capabilities}}
         \item \hyperlink{projection}{\textbf{The Projection:} \textit{Our Roadmap \& Vision}}
         \item \hyperlink{partnership}{\textbf{The Partnership:} \textit{What you can expect}}
@@ -169,12 +178,13 @@
     \vspace{0.5em}
     \begin{tabular}{cc}
         % --- ROW 1 ---
-        \teammember
+        \teammember[https://ragu8.in/]
         {Assets/ragu.png}
         {\href{https://ragu8.in/}{Ragupathi M}}
         {B.E., M.E.}
         {Research Analyst}
         {upskilling Ph.D. (RCC, Anna Univ.) }
+        
         &
         \teammember
         {Assets/drk.png}
@@ -246,9 +256,9 @@
             \includegraphics[width=\linewidth,keepaspectratio]{Assets/textro_flow.png}
             \vspace{0.5em}
             \fbox{%
-                \parbox{0.95\linewidth}{\scriptsize
+                \parbox{1\linewidth}{\scriptsize
                     \textbf{\textcolor{Blue}{Demo \& Resources}}\\[0.2em]
-                    \textbf{Website:} \href{https://textroai.com/}{\textcolor{blue}{Textroai.com}}\\[0.1em]
+                    \textbf{Website:} \href{http://textro.agentsfactory.io/}{\textcolor{blue}{Textro.AgentsFactory.io}}\\[0.1em]
                     \textbf{Docs:} \href{https://drive.google.com/drive/folders/1yLv8oTk9bWc2NmrVN1haiXbDVRIn-EfQ?usp=sharing}{\textcolor{blue}{View Drive Folder}}
                 }%
             }
@@ -257,9 +267,9 @@
 \end{frame}
 
 % ============================================
-% PRODUCT 2: G-Voice
+% PRODUCT 2: MelovoxAI
 % ============================================
-\begin{frame}[label=gvoice]{\normalsize\textbf{G-Voice: Unlocking Voice Intelligence}}
+\begin{frame}[label=melovox]{\normalsize\textbf{MelovoxAI: Unlocking Voice Intelligence}}
     \linespread{1.1}\selectfont 
     \vspace{-0.4em}
     \centering
@@ -282,12 +292,12 @@
         % Right column
         \begin{column}{0.53\textwidth}
             \centering
-            \includegraphics[width=\linewidth,keepaspectratio]{Assets/gvoice_flow.png}
+            \includegraphics[width=\linewidth,keepaspectratio]{Assets/melovox_flow.png}
             \vskip 0.9em
             \fbox{%
                 \parbox{0.95\linewidth}{\scriptsize
                     \textbf{\textcolor{Blue}{Demo \& Resources}}\\[0.2em]
-                    \textbf{Website:} \href{https://gvoice.gtsg.in/}{\textcolor{blue}{Gvoice.com}}\\[0.2em]
+                    \textbf{Website:} \href{https://melovox.agentsfactory.io/}{\textcolor{blue}{Melovox.AgentsFactory.io}}\\[0.2em]
                     \textbf{Demo Voices:} \href{https://drive.google.com/drive/folders/1xXfENRmxavUlX7W2kZbmOWWaGOkzH0bA?usp=sharing}{\textcolor{blue}{Listen to Samples}}
                 }%
             }
@@ -326,7 +336,7 @@
             \fbox{%
                 \parbox{0.95\linewidth}{\scriptsize
                     \textbf{\textcolor{Blue}{Demo \& Resources}}\\[0.2em]
-                    \textbf{Website:} \href{https://eyra-ai.netlify.app/}{\textcolor{blue}{Eyraai.com}}\\[0.2em]
+                    \textbf{Website:} \href{https://eyra.agentsfactory.io/}{\textcolor{blue}{Eyra.AgentsFactory.io}}\\[0.2em]
                     \textbf{Documentation:} \href{https://drive.google.com/drive/folders/1hh4pwqdj7MbquejDyBzn4RHU-I8YUVk2?usp=sharing}{\textcolor{blue}{View Drive Folder}}
                 }%
             }
@@ -618,8 +628,8 @@
             {\large\bfseries Naveen V}\hfill {\footnotesize Operations Manager}\\[-0.2em]
             \rule{\linewidth}{0.4pt}\\[0.5em]
              
-            \begin{tabular}{@{}p{0.40\linewidth}@{}p{0.60\linewidth}@{}}
-                 \faPhone\ \ +91 63790 21566 & \faEnvelope\ \ \href{mailto:naveenvijaymath@gmail.com}{naveenvijaymath@gmail.com} \\[0.4em]
+            \begin{tabular}{@{}p{0.52\linewidth}@{}p{0.48\linewidth}@{}}
+                 \faPhone\ \ +91 63790 21566 & \faEnvelope\ \ \href{mailto:naveen@agentsfactory.io}{naveen@agentsfactory.io} \\[0.4em]
 
             \end{tabular}
         };
